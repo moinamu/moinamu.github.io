@@ -1,102 +1,61 @@
-# Dr. Moin Uddin - Academic Website
+# Dr. Moin Uddin — Academic Website
 
-This is a static academic website hosted with GitHub Pages. No software framework or website builder is required. Update the files, commit the changes, and push them to GitHub.
+Static academic website for GitHub Pages: no framework, no build step. Edit a file, commit, push. The site is live at `https://moinamu.github.io` within 1–3 minutes.
+
+## What is on the site
+
+| Page | File | Highlights |
+| --- | --- | --- |
+| Home | `index.html` | Live Riemannian gradient descent on the sphere (drag/click), about, research interests, news, recent papers, contact |
+| Publications | `publications.html` | Search, topic filters, BibTeX for each paper, "copy citation", download all as `.bib` |
+| Talks | `talks.html` | Talks, workshops, research visit |
+| Education | `education.html` | Degrees |
+| Teaching & CV | `teaching.html` | Teaching interests, skills, CV download |
+
+Site-wide: dark mode (remembers the visitor's choice), mobile menu, print-friendly styles, Google-friendly structured data (schema.org `Person`), and a social preview image for LinkedIn/WhatsApp (`assets/images/og-card.png`).
 
 ## Which file should I edit?
 
-| Change | File to edit |
+**Almost everything lives in `assets/data.js`.** Publications, News, BibTeX and talks are all built from it.
+
+| Change | Where |
 | --- | --- |
-| Add, edit, or remove a publication | `assets/data.js` |
-| Add a research note | `notes/` and `research-notes.html` |
-| Name, About Me, research interests, emails, and profile links | `index.html` |
-| Education page | `education.html` |
-| Teaching and CV page | `teaching.html` |
-| Profile photograph | `assets/images/moin-uddin.png` |
-| CV PDF | `assets/Moin-Uddin-CV.pdf` |
-| Colours, spacing, photograph/card size, and layout | `assets/enhancements.css` |
-
-## Research notes
-
-The Research Notes page links to Markdown notes in `notes/`. The first note, `notes/monotone-inclusion-methods.md`, explains classical splitting baselines and records source links. Add only material you have permission to make public.
+| Add / edit a publication | `publications` list in `assets/data.js` |
+| Paper under review | `underReview` list in `assets/data.js` |
+| New co-author (country / affiliation in the network) | `coauthors` in `assets/data.js` |
+| Talk, workshop or visit | `talks` in `assets/data.js` |
+| News item | `news` in `assets/data.js` (papers from the last 12 months and a new position appear automatically) |
+| Current position | `currentPosition` in `assets/data.js` |
+| Profile links (Scholar, ORCID …) and emails | `profiles`, `emails` in `assets/data.js` |
+| "Last updated" date in the footer | `site.lastUpdated` in `assets/data.js` |
+| About text, research themes | `index.html` |
+| Education / teaching text | `education.html`, `teaching.html` |
+| Colours, fonts, spacing | `assets/site.css` (colour variables at the top) |
+| Photo | replace `assets/images/moin-uddin.png` (keep the name) |
+| CV | replace `assets/Moin-Uddin-CV.pdf` (keep the name) |
 
 ## Add a new publication
 
-1. Open `assets/data.js`.
-2. Copy one complete publication item inside `const publications = [`.
-3. Paste the new item at the top of the list and update its details.
-4. Add a comma `,` at the end of each item.
-
-Example:
+Copy one complete item at the top of the `publications` list in `assets/data.js` and change its fields:
 
 ```js
-{ year: "2026", title: "Paper title", authors: "Author 1, Moin Uddin and Author 3", journal: "Journal Name, volume, pages", url: "https://doi.org/your-doi" },
+{ year: "2027", title: "Paper title",
+  authors: ["Q. H. Ansari", "Moin Uddin", "New Co-Author"],
+  journal: "Journal Name", volume: "12", number: "3", pages: "100–120",
+  doi: "10.xxxx/xxxxx", topics: ["riemannian"] },
 ```
 
-The publication title and DOI will become clickable automatically. If there is no DOI or online link, use `url: ""`.
+- `authors` is a list; write your name exactly as `"Moin Uddin"` so it is highlighted.
+- Use `doi` when there is one; otherwise `url: "https://..."`. Optional: `article: "117993"`, `arxiv: "2607.25203"`.
+- `topics` can include `"riemannian"`, `"variational"`, `"complexity"`, `"splitting"`, `"newton"` (they become the filter buttons).
+- If a co-author is new, add them to `coauthors` with affiliation and country.
+- Keep the comma after `}`. A missing comma stops the lists from appearing — open the browser console (F12) to see the error.
 
-Important: include a comma after the `journal` field. A JavaScript syntax error can prevent all publications from appearing.
+## Visitor counter (optional)
 
-## Automatic News updates
+Create a free account at goatcounter.com, then set `goatcounter: "yourcode"` in `site` in `assets/data.js`. The total appears in the footer.
 
-- New publications in the `publications` list can appear automatically in the News section on the Home page.
-- Only publications from the current calendar year appear in News.
-- Update the `currentPosition` block in `assets/data.js` when your current position changes.
-
-## Replace the profile photograph
-
-1. Place your new photograph in `assets/images`.
-2. Name it exactly `moin-uddin.png`.
-3. Replace the existing file.
-
-After replacing the image, press `Ctrl + F5` in your browser to bypass any cached version.
-
-## Update the CV PDF
-
-1. Export your latest CV as a PDF.
-2. Name the file exactly `Moin-Uddin-CV.pdf`.
-3. Replace the existing PDF in the `assets` folder.
-
-The Download CV button will automatically download this file; no HTML changes are required.
-
-## Update text, contact details, and profile links
-
-Open `index.html` and edit the required text.
-
-- About Me: the section with `id="research"`
-- Email addresses: the section with `id="contact"`
-- Google Scholar, ORCID, Scopus, and ResearchGate links: the Contact section
-
-## Change the layout or colours
-
-Edit `assets/enhancements.css`. This file controls the photograph size, hero card, gaps, typography, colours, and other visual styles.
-
-## Upload updates using the GitHub website
-
-1. Open your GitHub repository.
-2. To change a text file, open it, select the pencil icon, edit it, and choose **Commit changes**.
-3. To replace a photograph or PDF, open `assets/images` or `assets`, select **Add file -> Upload files**, upload the new file, and choose **Commit changes**.
-4. GitHub Pages normally publishes the update within 1-3 minutes.
-
-## Push the website from PowerShell
-
-For the first upload, open PowerShell and run these commands one at a time:
-
-```powershell
-cd "C:\Users\moin.uddin\Downloads\moinuddin.github.io"
-git credential-manager github login
-```
-
-Your browser will open. Sign in to the `moinamu` GitHub account and approve the request. After authorization, run:
-
-```powershell
-git push -u origin main
-```
-
-Use `git push` to upload local website files to GitHub. Use `git pull` only to download changes from GitHub to your computer.
-
-## Publish future changes from PowerShell
-
-After editing any website file, run:
+## Publish changes from PowerShell
 
 ```powershell
 cd "C:\Users\moin.uddin\Downloads\moinuddin.github.io"
@@ -105,14 +64,10 @@ git commit -m "Update website"
 git push
 ```
 
-The update should be live on GitHub Pages within 1-3 minutes.
+Or edit directly on github.com (pencil icon → **Commit changes**). After updating, press `Ctrl + F5` to bypass the browser cache.
 
-## Enable GitHub Pages for the first time
+## First-time GitHub Pages setup
 
-1. Create a public GitHub repository named `moinamu.github.io`.
-2. Upload or push all project files, including `index.html`, the other HTML pages, and the `assets` folder.
-3. In the repository, open **Settings -> Pages**.
-4. Under Build and deployment, choose **Deploy from a branch**, select the `main` branch and the `/(root)` folder, and save.
-5. The website will be available at: `https://moinamu.github.io`
-
-Share this link on LinkedIn, WhatsApp, ResearchGate, Google Scholar, and other social-media profiles.
+1. Create a public repository named `moinamu.github.io`.
+2. Upload all files, including `.nojekyll` and the `assets` and `notes` folders.
+3. **Settings → Pages → Deploy from a branch**, choose `main` and `/(root)`, then save.
